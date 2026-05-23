@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Media Pembelajaran Interaktif Sejarah Indonesia — Teks, Audio, Video, dan Objek 3D">
+    <meta name="theme-color" content="#07090f">
+    <title>Edukasi Interaktif — Sejarah Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <h2>Memuat Sejarah Indonesia...</h2>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🇮🇩</span>
+            <span class="nav-title">Sejarah Indonesia</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link active">Beranda</a></li>
+            <li><a href="#timeline" class="nav-link">Timeline</a></li>
+            <li><a href="#artefak" class="nav-link">Artefak 3D</a></li>
+            <li><a href="#video" class="nav-link">Video</a></li>
+            <li><a href="#kuis" class="nav-link">Kuis</a></li>
+        </ul>
+        <button id="hamburger" class="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Project Akhir Sistem Multimedia</div>
+            <h1>Menjelajahi <span class="highlight">Sejarah Indonesia</span></h1>
+            <p class="hero-subtitle">Media Pembelajaran Interaktif dengan Teks, Audio, Video, dan Objek 3D</p>
+            <div class="hero-actions">
+                <a href="#timeline" class="btn-primary">Mulai Belajar</a>
+                <a href="#kuis" class="btn-outline">Ambil Kuis</a>
+            </div>
+        </div>
+        <div class="hero-scroll"><span>Scroll</span></div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline">
+        <div class="section-header">
+            <span class="section-label">01 — Timeline</span>
+            <h2>Timeline Sejarah Indonesia</h2>
+            <p>Klik pada setiap era untuk mempelajari lebih lanjut</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-item" data-era="prasejarah">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-year">± 1.5 Juta SM</div>
+                    <h3>Era Prasejarah</h3>
+                    <p>Manusia purba pertama di Nusantara — Homo Erectus ditemukan di Sangiran dan Trinil, Jawa Tengah.</p>
+                    <button class="btn-detail" onclick="showDetail('prasejarah')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="hindu-buddha">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-year">Abad 4 – 15 M</div>
+                    <h3>Era Hindu-Buddha</h3>
+                    <p>Kerajaan Sriwijaya, Majapahit, dan Mataram Kuno. Pembangunan Candi Borobudur dan Prambanan.</p>
+                    <button class="btn-detail" onclick="showDetail('hindu-buddha')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="islam">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-year">Abad 13 – 16 M</div>
+                    <h3>Era Kerajaan Islam</h3>
+                    <p>Kesultanan Demak, Mataram Islam, Ternate, dan Tidore. Penyebaran Islam melalui jalur perdagangan.</p>
+                    <button class="btn-detail" onclick="showDetail('islam')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="kolonial">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-year">1602 – 1945</div>
+                    <h3>Era Kolonial</h3>
+                    <p>Penjajahan VOC, Belanda, dan Jepang. Perlawanan rakyat dari Diponegoro hingga pergerakan nasional.</p>
+                    <button class="btn-detail" onclick="showDetail('kolonial')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="kemerdekaan">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-year">17 Agustus 1945</div>
+                    <h3>Proklamasi Kemerdekaan</h3>
+                    <p>Soekarno-Hatta memproklamasikan kemerdekaan Indonesia. Awal berdirinya Republik Indonesia.</p>
+                    <button class="btn-detail" onclick="showDetail('kemerdekaan')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="modern">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-year">1945 – Sekarang</div>
+                    <h3>Era Modern</h3>
+                    <p>Orde Lama, Orde Baru, Reformasi 1998, dan Indonesia masa kini sebagai negara demokratis.</p>
+                    <button class="btn-detail" onclick="showDetail('modern')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Artefak 3D -->
+    <section id="artefak">
+        <div class="section-header">
+            <span class="section-label">02 — Artefak 3D</span>
+            <h2>Artefak 3D Interaktif</h2>
+            <p>Putar dan zoom objek 3D bersejarah — gunakan mouse atau sentuh layar</p>
+        </div>
+        <div class="artefak-container">
+            <div class="artefak-selector">
+                <button class="artefak-btn active" data-model="candi">🛕 Candi</button>
+                <button class="artefak-btn" data-model="keris">🗡️ Keris</button>
+                <button class="artefak-btn" data-model="gong">🔔 Gong</button>
+                <button class="artefak-btn" data-model="wayang">🎭 Wayang</button>
+            </div>
+            <div class="artefak-viewer">
+                <div class="sketchfab-embed-wrapper" id="sketchfab-container">
+                    <iframe id="sketchfab-frame"
+                        title="Candi Borobudur"
+                        frameborder="0"
+                        allowfullscreen
+                        mozallowfullscreen="true"
+                        webkitallowfullscreen="true"
+                        allow="autoplay; fullscreen; xr-spatial-tracking"
+                        src="https://sketchfab.com/models/84525b2dc4094057ab33e026eb961371/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_controls=1&ui_watermark=0&dnt=1">
+                    </iframe>
+                </div>
+                <div class="artefak-info" id="artefak-info">
+                    <h3 id="artefak-title">Candi Borobudur</h3>
+                    <p id="artefak-desc">Candi Buddha terbesar di dunia, dibangun pada abad ke-9 oleh Dinasti Syailendra. Terletak di Magelang, Jawa Tengah.</p>
+                </div>
+            </div>
+            <div class="artefak-credit">
+                <small>Model 3D oleh <a href="https://sketchfab.com/gits3d" target="_blank">giga</a> &middot; <a href="https://sketchfab.com" target="_blank">Sketchfab</a> &middot; CC Attribution</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video">
+        <div class="section-header">
+            <span class="section-label">03 — Video</span>
+            <h2>Video Dokumenter</h2>
+            <p>Tonton video sejarah Indonesia dari berbagai era</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/2Z9hqVqPY_s" title="Sejarah Kerajaan Majapahit" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h4>Kerajaan Majapahit</h4>
+                    <p>Kejayaan kerajaan terbesar di Nusantara</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/iegHwX_jrJ4" title="Proklamasi Kemerdekaan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h4>Proklamasi Kemerdekaan</h4>
+                    <p>Detik-detik proklamasi 17 Agustus 1945</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/ap99TSh8fCA" title="Candi Borobudur" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h4>Candi Borobudur</h4>
+                    <p>Keajaiban arsitektur abad ke-9</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio -->
+    <section id="audio-section">
+        <div class="section-header">
+            <span class="section-label">04 — Audio</span>
+            <h2>Narasi Audio</h2>
+            <p>Dengarkan penjelasan sejarah dalam format audio</p>
+        </div>
+        <div class="audio-grid">
+            <div class="audio-card">
+                <div class="audio-icon">🎙️</div>
+                <h4>Pengantar Sejarah Indonesia</h4>
+                <audio controls>
+                    <source src="audio/pengantar.ogg" type="audio/ogg">
+                </audio>
+                <p class="audio-transcript">Indonesia memiliki sejarah panjang yang dimulai dari era prasejarah hingga menjadi negara modern...</p>
+            </div>
+            <div class="audio-card">
+                <div class="audio-icon">🎙️</div>
+                <h4>Era Kerajaan Hindu-Buddha</h4>
+                <audio controls>
+                    <source src="audio/hindu-buddha.ogg" type="audio/ogg">
+                </audio>
+                <p class="audio-transcript">Kerajaan Hindu-Buddha di Nusantara mencapai puncak kejayaan pada masa Sriwijaya dan Majapahit...</p>
+            </div>
+            <div class="audio-card">
+                <div class="audio-icon">🎙️</div>
+                <h4>Perjuangan Kemerdekaan</h4>
+                <audio controls>
+                    <source src="audio/kemerdekaan.ogg" type="audio/ogg">
+                </audio>
+                <p class="audio-transcript">Perjuangan kemerdekaan Indonesia melibatkan berbagai tokoh pahlawan dari seluruh penjuru Nusantara...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kuis -->
+    <section id="kuis">
+        <div class="section-header">
+            <span class="section-label">05 — Kuis</span>
+            <h2>Kuis Interaktif</h2>
+            <p>Uji pemahamanmu tentang sejarah Indonesia</p>
+        </div>
+        <div class="kuis-container">
+            <div class="kuis-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+                <span class="progress-text" id="progress-text">Soal 1 / 5</span>
+            </div>
+            <div class="kuis-card" id="kuis-card">
+                <h3 id="kuis-question">Siapakah yang menemukan fosil manusia purba di Trinil?</h3>
+                <div class="kuis-options" id="kuis-options">
+                    <button class="option-btn" onclick="checkAnswer(0)">A. Thomas Stamford Raffles</button>
+                    <button class="option-btn" onclick="checkAnswer(1)">B. Eugene Dubois</button>
+                    <button class="option-btn" onclick="checkAnswer(2)">C. Alfred Wallace</button>
+                    <button class="option-btn" onclick="checkAnswer(3)">D. G.H.R. von Koenigswald</button>
+                </div>
+                <div class="kuis-feedback" id="kuis-feedback"></div>
+            </div>
+            <div class="kuis-score" id="kuis-score" style="display:none;">
+                <div class="score-circle">
+                    <span id="score-value">0</span><span>/5</span>
+                </div>
+                <h3 id="score-message">Hasil Kuis</h3>
+                <button class="btn-primary" onclick="resetKuis()">Ulangi Kuis</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Edukasi Interaktif Sejarah Indonesia — Project Akhir Sistem Multimedia</p>
+            <p class="footer-tech">Dibuat dengan HTML, CSS, JavaScript &middot; Model 3D oleh Sketchfab</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
